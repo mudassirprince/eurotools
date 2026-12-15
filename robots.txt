@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eurotools.vercel.app/sitemap.xml

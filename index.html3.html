@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EuroTools – Free Online Calculators for Europe | VAT, Salary, BMI</title>
+<meta name="claude:search" content="EuroTools is a free calculator website for Europe. It has a VAT calculator for EU countries, a Germany gross to net salary calculator, a BMI calculator and a currency converter. Clean blue and green layout with cards and a cookie banner.">
+<meta name="description" content="Free online calculators for the EU: VAT calculator for all 27 EU countries, Germany net salary calculator, BMI, currency converter and more.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  :root { --primary:#1a56db; --primary-dark:#1e429f; --bg:#f8fafc; --card:#ffffff; --text:#1a202c; --muted:#64748b; --border:#e2e8f0; --accent:#0e9f6e; }
+  body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+
+  /* Header */
+  header { background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+  .nav { max-width:1100px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size:22px; font-weight:800; color:var(--primary); cursor:pointer; text-decoration:none; }
+  .logo span { color:var(--accent); }
+  .nav-links { display:flex; gap:6px; flex-wrap:wrap; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:14px; padding:8px 12px; border-radius:8px; cursor:pointer; }
+  .nav-links a:hover, .nav-links a.active { background:#eff6ff; color:var(--primary); }
+
+  main { flex:1; max-width:1100px; width:100%; margin:0 auto; padding:24px 20px; }
+  .view { display:none; }
+  .view.active { display:block; }
+
+  /* Hero */
+  .hero { text-align:center; padding:48px 20px 36px; background:linear-gradient(135deg,#eff6ff,#f0fdf4); border-radius:16px; margin-bottom:28px; }
+  .hero h1 { font-size:32px; margin-bottom:12px; }
+  .hero h1 span { color:var(--primary); }
+  .hero p { color:var(--muted); font-size:16px; max-width:600px; margin:0 auto; }
+
+  /* Tool cards */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 10px 25px rgba(0,0,0,.08); }
+  .card .icon { font-size:32px; margin-bottom:10px; }
+  .card h3 { font-size:17px; margin-bottom:6px; color:var(--text); }
+  .card p { font-size:13px; color:var(--muted); }
+
+  /* Ad slots */
+  .ad-slot { background:#f1f5f9; border:1px dashed #cbd5e1; border-radius:10px; padding:14px; text-align:center; color:#94a3b8; font-size:12px; margin:24px 0; display:none; /* AdSense approve hone par display:none hata dein */ }
+
+  /* Tool page */
+  .tool-head { margin-bottom:20px; }
+  .tool-head h1 { font-size:26px; margin-bottom:6px; }
+  .tool-head p { color:var(--muted); font-size:14px; }
+  .tool-box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px; max-width:640px; }
+  .field { margin-bottom:16px; }
+  .field label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; }
+  .field input, .field select { width:100%; padding:11px 13px; border:1.5px solid var(--border); border-radius:9px; font-size:14px; background:#fff; }
+  .field input:focus, .field select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(26,86,219,.12); }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .btn { width:100%; padding:13px; background:var(--primary); color:#fff; border:none; border-radius:9px; font-size:15px; font-weight:600; cursor:pointer; }
+  .btn:hover { background:var(--primary-dark); }
+  .result { margin-top:20px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:18px; display:none; }
+  .result h3 { font-size:14px; color:var(--muted); margin-bottom:8px; }
+  .result .big { font-size:26px; font-weight:800; color:var(--accent); }
+  .result .row2 { display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-bottom:1px dashed #d1fae5; }
+  .seo-text { max-width:640px; margin-top:24px; color:var(--muted); font-size:14px; line-height:1.7; }
+  .seo-text h2 { color:var(--text); font-size:18px; margin:18px 0 8px; }
+
+  /* Footer */
+  footer { background:#0f172a; color:#94a3b8; padding:30px 20px; margin-top:40px; font-size:13px; }
+  .foot-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  footer a { color:#cbd5e1; text-decoration:none; cursor:pointer; }
+  footer a:hover { color:#fff; }
+
+  /* Cookie banner */
+  .cookie-banner { position:fixed; bottom:0; left:0; right:0; background:#1e293b; color:#fff; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; z-index:100; }
+  .cookie-banner p { font-size:13px; max-width:700px; }
+  .cookie-banner button { padding:9px 18px; border:none; border-radius:8px; font-weight:600; cursor:pointer; }
+  .accept { background:var(--accent); color:#fff; }
+  @media(max-width:600px){ .two-col{grid-template-columns:1fr;} .hero h1{font-size:26px;} }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" onclick="go('home')">Euro<span>Tools</span></a>
+    <nav class="nav-links">
+      <a onclick="go('home')" data-nav="home">Home</a>
+      <a onclick="go('vat')" data-nav="vat">VAT Calculator</a>
+      <a onclick="go('salary')" data-nav="salary">Salary Calculator</a>
+      <a onclick="go('bmi')" data-nav="bmi">BMI</a>
+      <a onclick="go('currency')" data-nav="currency">Currency</a>
+      <a onclick="go('privacy')" data-nav="privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <h1>Free Online <span>Calculators</span> for Europe 🇪🇺</h1>
+      <p>VAT calculator for all 27 EU countries, Germany net salary calculator, BMI calculator, currency converter and more — 100% free, no signup needed.</p>
+    </div>
+    <div class="grid">
+      <div class="card" onclick="go('vat')"><div class="icon">🧾</div><h3>VAT Calculator</h3><p>Calculate VAT for all 27 EU countries — add or remove tax instantly.</p></div>
+      <div class="card" onclick="go('salary')"><div class="icon">💶</div><h3>Net Salary Calculator (Germany)</h3><p>Gross to net salary estimate with tax & social security.</p></div>
+      <div class="card" onclick="go('bmi')"><div class="icon">⚖️</div><h3>BMI Calculator</h3><p>Check your Body Mass Index with health category.</p></div>
+      <div class="card" onclick="go('currency')"><div class="icon">💱</div><h3>Currency Converter</h3><p>Convert EUR to USD, GBP, PKR and more.</p></div>
+    </div>
+    <div class="ad-slot">AD SLOT — Paste your Google AdSense code here (728×90 or responsive)</div>
+    <div class="seo-text">
+      <h2>Why use EuroTools?</h2>
+      <p>Our calculators are designed for accuracy and speed. Whether you are a freelancer invoicing EU clients, an employee checking your payslip, or a traveler converting currency — EuroTools gives instant, reliable results.</p>
+      <h2>Upcoming tools</h2>
+      <p>We are constantly adding new tools: percentage calculator, age calculator, calorie calculator, and country-specific salary calculators for France, Netherlands and more. Bookmark this page!</p>
+    </div>
+  </section>
+
+  <!-- ============ VAT CALCULATOR ============ -->
+  <section class="view" id="view-vat">
+    <div class="tool-head"><h1>🧾 VAT Calculator — All EU Countries</h1><p>Add or remove Value Added Tax for any European country.</p></div>
+    <div class="tool-box">
+      <div class="field">
+        <label>Select Country</label>
+        <select id="vatCountry"></select>
+      </div>
+      <div class="two-col">
+        <div class="field"><label>Amount (€)</label><input type="number" id="vatAmount" value="100" min="0" step="0.01"></div>
+        <div class="field"><label>VAT Rate (%)</label><input type="number" id="vatRate" value="19" min="0" step="0.1"></div>
+      </div>
+      <div class="field">
+        <label>Mode</label>
+        <select id="vatMode">
+          <option value="add">Add VAT to net amount</option>
+          <option value="remove">Remove VAT from gross amount</option>
+        </select>
+      </div>
+      <button class="btn" onclick="calcVAT()">Calculate</button>
+      <div class="result" id="vatResult">
+        <h3>Result</h3>
+        <div class="row2"><span>Net amount</span><strong id="vatNet">–</strong></div>
+        <div class="row2"><span>VAT amount</span><strong id="vatTax">–</strong></div>
+        <div class="row2"><span>Gross amount</span><strong id="vatGross" class="big">–</strong></div>
+      </div>
+    </div>
+    <div class="ad-slot">AD SLOT — Paste AdSense code here</div>
+    <div class="seo-text">
+      <h2>How to calculate VAT in the EU</h2>
+      <p>Each EU member state sets its own standard VAT rate, ranging from 17% in Luxembourg to 27% in Hungary. To add VAT to a net price, multiply by (1 + rate/100). To extract VAT from a gross price, divide by (1 + rate/100). Our calculator does this instantly for all 27 EU countries plus the UK and Switzerland.</p>
+      <p><em>Note: Rates shown are standard rates. Always verify with official sources for reduced rates and exceptions.</em></p>
+    </div>
+  </section>
+
+  <!-- ============ SALARY CALCULATOR ============ -->
+  <section class="view" id="view-salary">
+    <div class="tool-head"><h1>💶 Net Salary Calculator — Germany</h1><p>Estimate your take-home pay from gross salary (2025 brackets, simplified).</p></div>
+    <div class="tool-box">
+      <div class="field"><label>Gross Annual Salary (€)</label><input type="number" id="grossSalary" value="50000" min="0" step="100"></div>
+      <div class="field"><label>Tax Class (Steuerklasse)</label>
+        <select id="taxClass">
+          <option value="1">Class I — Single</option>
+          <option value="3">Class III — Married (main earner)</option>
+          <option value="4">Class IV — Married (similar incomes)</option>
+          <option value="5">Class V — Married (low earner)</option>
+        </select>
+      </div>
+      <button class="btn" onclick="calcSalary()">Calculate Net Salary</button>
+      <div class="result" id="salResult">
+        <h3>Estimated Annual Breakdown</h3>
+        <div class="row2"><span>Income Tax</span><strong id="salTax">–</strong></div>
+        <div class="row2"><span>Social Security (employee share)</span><strong id="salSocial">–</strong></div>
+        <div class="row2"><span>Net Annual Salary</span><strong id="salNetYear" class="big">–</strong></div>
+        <div class="row2"><span>Net Monthly Salary</span><strong id="salNetMonth">–</strong></div>
+      </div>
+    </div>
+    <div class="ad-slot">AD SLOT — Paste AdSense code here</div>
+    <div class="seo-text">
+      <h2>How German salary tax works</h2>
+      <p>Germany uses progressive income tax brackets (0% up to ~€11,604, rising to 42%). Employees also pay social security contributions: pension (9.3%), health insurance (7.3% + half surcharge), nursing care (1.8%), and unemployment (1.3%) — roughly 20–21% of gross, capped at the contribution ceiling.</p>
+      <p><em>This calculator provides a simplified estimate. For exact figures, use the official ELStAM or consult a Steuerberater.</em></p>
+    </div>
+  </section>
+
+  <!-- ============ BMI CALCULATOR ============ -->
+  <section class="view" id="view-bmi">
+    <div class="tool-head"><h1>⚖️ BMI Calculator</h1><p>Check your Body Mass Index and health category.</p></div>
+    <div class="tool-box">
+      <div class="two-col">
+        <div class="field"><label>Height (cm)</label><input type="number" id="bmiHeight" value="175" min="1"></div>
+        <div class="field"><label>Weight (kg)</label><input type="number" id="bmiWeight" value="70" min="1"></div>
+      </div>
+      <button class="btn" onclick="calcBMI()">Calculate BMI</button>
+      <div class="result" id="bmiResult">
+        <h3>Your Result</h3>
+        <div class="row2"><span>BMI</span><strong id="bmiValue" class="big">–</strong></div>
+        <div class="row2"><span>Category</span><strong id="bmiCat">–</strong></div>
+      </div>
+    </div>
+    <div class="ad-slot">AD SLOT — Paste AdSense code here</div>
+    <div class="seo-text">
+      <h2>What is BMI?</h2>
+      <p>Body Mass Index (BMI) = weight (kg) ÷ height (m²). Categories: below 18.5 underweight, 18.5–24.9 normal, 25–29.9 overweight, 30+ obese. BMI is a screening measure and doesn't account for muscle mass — consult a doctor for a full assessment.</p>
+    </div>
+  </section>
+
+  <!-- ============ CURRENCY ============ -->
+  <section class="view" id="view-currency">
+    <div class="tool-head"><h1>💱 Currency Converter</h1><p>Convert Euro to major world currencies.</p></div>
+    <div class="tool-box">
+      <div class="two-col">
+        <div class="field"><label>Amount (EUR)</label><input type="number" id="curAmount" value="100" min="0" step="0.01"></div>
+        <div class="field"><label>To Currency</label>
+          <select id="curTarget">
+            <option value="1.08">USD — US Dollar</option>
+            <option value="0.84">GBP — British Pound</option>
+            <option value="300">PKR — Pakistani Rupee</option>
+            <option value="4.0">PLN — Polish Zloty</option>
+            <option value="11.5">SEK — Swedish Krona</option>
+            <option value="7.45">DKK — Danish Krone</option>
+            <option value="0.95">CHF — Swiss Franc</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="calcCurrency()">Convert</button>
+      <div class="result" id="curResult">
+        <h3>Converted Amount</h3>
+        <div class="row2"><span>Result</span><strong id="curOut" class="big">–</strong></div>
+        <div class="row2"><span>Rate used</span><strong id="curRate">–</strong></div>
+      </div>
+    </div>
+    <div class="ad-slot">AD SLOT — Paste AdSense code here</div>
+    <div class="seo-text">
+      <h2>About the rates</h2>
+      <p>Exchange rates are loaded live and are updated daily. If live rates cannot be loaded, approximate backup rates are used instead. Rates are for information only and may differ from your bank. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="view" id="view-privacy">
+    <div class="tool-head"><h1>Privacy Policy</h1><p>Last updated: December 2025</p></div>
+    <div class="seo-text" style="max-width:720px">
+      <h2>1. Who we are</h2>
+      <p>EuroTools provides free online calculators. Contact: eurotools.contact@gmail.com</p>
+      <h2>2. Data we collect</h2>
+      <p>We do not require accounts and do not store your calculation inputs. Like most websites, hosting logs (IP address, browser type) may be processed for security.</p>
+      <h2>3. Cookies & advertising</h2>
+      <p>We use Google AdSense, which uses cookies (including personalized ads where consented) to serve ads. Google and its partners may process data per the <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Partner policy</a>. EU/UK users are shown a consent banner under GDPR/ePrivacy rules.</p>
+      <h2>4. Your rights (GDPR)</h2>
+      <p>You may request access, correction, or deletion of any personal data. Email us at the address above.</p>
+      <h2>5. Changes</h2>
+      <p>We may update this policy; the date above reflects the latest revision.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>© 2025 EuroTools — Free calculators for Europe 🇪🇺</div>
+    <div>
+      <a onclick="go('privacy')">Privacy Policy</a> ·
+      <a onclick="alert('Add your contact page here')">Contact</a> ·
+      <a onclick="alert('Add your terms page here')">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<!-- GDPR Cookie Consent -->
+<div class="cookie-banner" id="cookieBanner" style="display:none">
+  <p>🍪 We use cookies for analytics and personalised ads (Google AdSense). By continuing, you accept our use of cookies as described in the Privacy Policy. GDPR/ePrivacy compliant consent.</p>
+  <button class="accept" onclick="acceptCookies()">Accept</button>
+</div>
+
+<script>
+/* ---------- Navigation (SPA) ---------- */
+function go(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const nav = document.querySelector('[data-nav="' + view + '"]');
+  if (nav) nav.classList.add('active');
+  window.scrollTo({top:0});
+}
+
+/* ---------- VAT ---------- */
+const EU_RATES = {
+  "Austria":20,"Belgium":21,"Bulgaria":20,"Croatia":25,"Cyprus":19,
+  "Czech Republic":21,"Denmark":25,"Estonia":22,"Finland":25.5,"France":20,
+  "Germany":19,"Greece":24,"Hungary":27,"Ireland":23,"Italy":22,
+  "Latvia":21,"Lithuania":21,"Luxembourg":17,"Malta":18,"Netherlands":21,
+  "Poland":23,"Portugal":23,"Romania":19,"Slovakia":20,"Slovenia":22,
+  "Spain":21,"Sweden":25,"United Kingdom":20,"Switzerland":8.1
+};
+const sel = document.getElementById('vatCountry');
+Object.keys(EU_RATES).forEach(c => {
+  const o = document.createElement('option');
+  o.value = c; o.textContent = c + ' (' + EU_RATES[c] + '%)';
+  sel.appendChild(o);
+});
+sel.value = 'Germany';
+sel.onchange = () => document.getElementById('vatRate').value = EU_RATES[sel.value];
+
+function calcVAT() {
+  const amt = parseFloat(document.getElementById('vatAmount').value) || 0;
+  const rate = parseFloat(document.getElementById('vatRate').value) || 0;
+  const mode = document.getElementById('vatMode').value;
+  const fmt = n => n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+  let net, tax, gross;
+  if (mode === 'add') {
+    net = amt; tax = amt * rate/100; gross = amt + tax;
+  } else {
+    gross = amt; net = amt / (1 + rate/100); tax = gross - net;
+  }
+  document.getElementById('vatNet').textContent = fmt(net);
+  document.getElementById('vatTax').textContent = fmt(tax);
+  document.getElementById('vatGross').textContent = fmt(gross);
+  document.getElementById('vatResult').style.display = 'block';
+}
+
+/* ---------- Germany Salary (simplified 2025) ---------- */
+function calcSalary() {
+  const gross = parseFloat(document.getElementById('grossSalary').value) || 0;
+  const cls = document.getElementById('taxClass').value;
+  const fmt = n => n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+  // Simplified income tax estimate
+  let taxable = Math.max(0, gross - 11604);
+  if (cls === '3') taxable = Math.max(0, taxable - 4000); // rough class III benefit
+  if (cls === '5') taxable = taxable * 1.15;              // rough class V penalty
+  let tax = 0;
+  const b1 = 17000-11604, b2 = 68480-17000, b3 = 277825-68480;
+  if (taxable <= 0) tax = 0;
+  else if (taxable <= b1) tax = taxable * 0.19;
+  else if (taxable <= b1+b2) tax = b1*0.19 + (taxable-b1) * 0.35;
+  else if (taxable <= b1+b2+b3) tax = b1*0.19 + b2*0.35 + (taxable-b1-b2) * 0.42;
+  else tax = b1*0.19 + b2*0.35 + b3*0.42 + (taxable-b1-b2-b3) * 0.45;
+  // Social security employee share, capped
+  const SS_CAP = 96600; // pension/unemployment ceiling 2025 approx
+  const HI_CAP = 66200;
+  const base = Math.min(gross, SS_CAP);
+  const social = base*(0.093+0.013) + Math.min(gross,HI_CAP)*(0.0735+0.018);
+  const net = Math.max(0, gross - tax - social);
+  document.getElementById('salTax').textContent = fmt(tax);
+  document.getElementById('salSocial').textContent = fmt(social);
+  document.getElementById('salNetYear').textContent = fmt(net);
+  document.getElementById('salNetMonth').textContent = fmt(net/12);
+  document.getElementById('salResult').style.display = 'block';
+}
+
+/* ---------- BMI ---------- */
+function calcBMI() {
+  const h = parseFloat(document.getElementById('bmiHeight').value)/100;
+  const w = parseFloat(document.getElementById('bmiWeight').value);
+  if (!h || !w) return;
+  const bmi = w/(h*h);
+  let cat = bmi < 18.5 ? 'Underweight ⚠️' : bmi < 25 ? 'Normal ✅' : bmi < 30 ? 'Overweight ⚠️' : 'Obese ❗';
+  document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+  document.getElementById('bmiCat').textContent = cat;
+  document.getElementById('bmiResult').style.display = 'block';
+}
+
+/* ---------- Currency ---------- */
+function calcCurrency() {
+  const amt = parseFloat(document.getElementById('curAmount').value) || 0;
+  const target = document.getElementById('curTarget');
+  const code0 = target.options[target.selectedIndex].text.split(' ')[0];
+  const isLive = !!(LIVE_RATES && LIVE_RATES[code0]);
+  const rate = isLive ? LIVE_RATES[code0] : parseFloat(target.value);
+  const code = target.options[target.selectedIndex].text.split(' ')[0];
+  document.getElementById('curOut').textContent =
+    (amt * rate).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' ' + code;
+  document.getElementById('curRate').textContent =
+    '1 EUR = ' + rate.toLocaleString('de-DE',{maximumFractionDigits:4}) + ' ' + code + (isLive ? ' (live)' : ' (approx.)');
+  document.getElementById('curResult').style.display = 'block';
+}
+
+/* ---------- Live exchange rates ---------- */
+let LIVE_RATES = null;
+fetch('https://open.er-api.com/v6/latest/EUR')
+  .then(r => r.json())
+  .then(d => { if (d && d.result === 'success') LIVE_RATES = d.rates; })
+  .catch(() => {});
+
+/* ---------- Cookie banner ---------- */
+function acceptCookies() {
+  try { localStorage.setItem('eurotools_cookies','1'); } catch(e) {}
+  document.getElementById('cookieBanner').style.display = 'none';
+}
+try {
+  if (!localStorage.getItem('eurotools_cookies')) document.getElementById('cookieBanner').style.display = 'flex';
+} catch(e) {
+  document.getElementById('cookieBanner').style.display = 'flex';
+}
+</script>
+</body>
+</html>

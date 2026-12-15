@@ -1,1 +1,57 @@
-{"cleanUrls": true}
+{
+ "cleanUrls": false,
+ "rewrites": [
+  {
+   "source": "/about",
+   "destination": "/about.html"
+  },
+  {
+   "source": "/contact",
+   "destination": "/contact.html"
+  },
+  {
+   "source": "/privacy",
+   "destination": "/privacy.html"
+  },
+  {
+   "source": "/terms",
+   "destination": "/terms.html"
+  },
+  {
+   "source": "/vat-calculator",
+   "destination": "/vat-calculator.html"
+  },
+  {
+   "source": "/bmi-calculator",
+   "destination": "/bmi-calculator.html"
+  },
+  {
+   "source": "/currency-converter",
+   "destination": "/currency-converter.html"
+  },
+  {
+   "source": "/percentage-calculator",
+   "destination": "/percentage-calculator.html"
+  },
+  {
+   "source": "/age-calculator",
+   "destination": "/age-calculator.html"
+  },
+  {
+   "source": "/germany-salary-calculator",
+   "destination": "/germany-salary-calculator.html"
+  },
+  {
+   "source": "/sales-tax-calculator",
+   "destination": "/sales-tax-calculator.html"
+  },
+  {
+   "source": "/loan-calculator",
+   "destination": "/loan-calculator.html"
+  },
+  {
+   "source": "/compound-interest-calculator",
+   "destination": "/compound-interest-calculator.html"
+  }
+ ]
+}
